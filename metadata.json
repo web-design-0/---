@@ -1,0 +1,6 @@
+{
+  "name": "Спа-баня Квітучий",
+  "description": "Традиційна спа-баня на дровах у Харкові з онлайн-бронюванням та калькулятором вартості програм.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

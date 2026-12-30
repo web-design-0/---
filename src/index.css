@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+
+  --color-linen: #faf7f2;
+  --color-parchment: #f2ece2;
+  --color-sand: #e5dbcc;
+  --color-cedar: #8b5a2b;
+  --color-cedar-dark: #6c431d;
+  --color-sage: #4a5d4e;
+  --color-sage-dark: #37473a;
+  --color-charcoal: #1f1b18;
+  --color-smoke: #574f48;
+  --color-bark: #2c2520;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: var(--color-charcoal);
+    background-color: var(--color-linen);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--color-linen);
+    color: var(--color-charcoal);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+}
+
+/* Opening hero animation (compositor-only, respects reduced motion) */
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalScaleIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes slowDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes softZoom {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.animate-hero-rise {
+  animation: heroRise 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-hero-rise-delay-1 {
+  animation: heroRise 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+.animate-hero-rise-delay-2 {
+  animation: heroRise 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+
+.animate-hero-rise-delay-3 {
+  animation: heroRise 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+}
+
+.animate-hero-zoom {
+  animation: softZoom 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-modal-fade {
+  animation: modalFadeIn 0.22s ease-out both;
+}
+
+.animate-modal-scale {
+  animation: modalScaleIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-slow-drift {
+  animation: slowDrift 9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-hero-rise,
+  .animate-hero-rise-delay-1,
+  .animate-hero-rise-delay-2,
+  .animate-hero-rise-delay-3,
+  .animate-hero-zoom,
+  .animate-modal-fade,
+  .animate-modal-scale,
+  .animate-slow-drift {
+    animation: none !important;
+  }
+}
+
+/* Hide scrollbars cleanly for horizontal scenario slider */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Organic botanical wood-grain paper backdrop */
+.banya-backdrop {
+  background-image:
+    radial-gradient(ellipse 65% 45% at 85% 12%, rgba(139, 90, 43, 0.065), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 10% 42%, rgba(74, 93, 78, 0.06), transparent 70%),
+    radial-gradient(ellipse 60% 45% at 90% 78%, rgba(139, 90, 43, 0.055), transparent 70%);
+}
